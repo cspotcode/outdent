@@ -45,7 +45,7 @@ const runners = {
      * Make extra-sure that we are producing a clean, valid package for publishing or otherwise.
      * Force a full clean, reinstall of deps, rebuild, and run tests.
      */
-    exec`yarn`;
+    exec`pnpm install --frozen-lockfile`;
     await run("clean");
     await run("test");
   },

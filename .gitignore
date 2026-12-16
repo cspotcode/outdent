@@ -1,7 +1,5 @@
 /.idea
-/.pnp.js
-/.yarn/*
-!/.yarn/releases
+/node_modules
 /lib
 /lib-module
 /package-lock.json

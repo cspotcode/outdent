@@ -1,0 +1,4 @@
+# Don't install package versions published less than 3 days ago (supply-chain hygiene).
+minimumReleaseAge: 4320
+# No dependency here needs install scripts.
+onlyBuiltDependencies: []

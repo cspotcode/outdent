@@ -9,10 +9,6 @@
     "editor.formatOnSaveMode": "file",
     "editor.defaultFormatter": "denoland.vscode-deno"
   },
-  "typescript.tsdk": ".yarn/sdks/typescript/lib",
-  "search.exclude": {
-    "**/.yarn": true,
-    "**/.pnp.*": true
-  },
+  "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true
 }
