@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: Test
-    runs-on: Ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
       - uses: denoland/setup-deno@v2
         with:
