@@ -1,0 +1,5 @@
+# Formatting-only commits, hidden from `git blame`.
+# Enable locally with: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# reformat with oxfmt
+d28e6453655d8cf2cef6f58781e94ac46790e591
