@@ -38,8 +38,6 @@ jobs:
       # Installs node + pnpm (versions from package.json, via mise.toml settings) and deno (mise.toml)
       - name: Install devtools
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        env:
-          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
       - name: Locate pnpm store
         id: pnpm-store
         shell: bash
