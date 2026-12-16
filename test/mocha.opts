@@ -1,2 +1,2 @@
 --require ts-node/register
-./test/spec/**/*.{js,ts}
+./test/spec/spec.ts

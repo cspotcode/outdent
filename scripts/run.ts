@@ -32,8 +32,19 @@ const runners = {
   async test() {
     await run("build");
     await $`mocha`;
+    // Temporary: both test-runner prototypes run until one is chosen.
+    await run("test-vitest");
+    await run("test-node");
     await $`tsc --project test/ts`;
     await run("lint");
+  },
+  // Prototype: vitest.
+  async "test-vitest"() {
+    await $`vitest run test/vitest`;
+  },
+  // Prototype: node's built-in test runner, with native TypeScript type-stripping.
+  async "test-node"() {
+    await $`node --test ${"test/node-test/**/*.test.ts"}`;
   },
   // Each array element is passed as a separate argument, without shell expansion.
   // oxfmt also skips anything in .gitignore (e.g. bundler fixture output).
