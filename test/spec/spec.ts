@@ -80,6 +80,16 @@ removed
         `).to.equal("");
   });
 
+  it("Converts interpolated objects like a template literal", () => {
+    const value = {
+      toString: () => "display value",
+      valueOf: () => 42,
+    };
+
+    expect(outdent`Value: ${value}`).to.equal("Value: display value");
+    expect(() => outdent`Value: ${Symbol("value")}`).to.throw(TypeError);
+  });
+
   it("Gets indentation level from first interpolated value being a reference to outdent", () => {
     function doIt(od) {
       expect(od`

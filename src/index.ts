@@ -108,7 +108,7 @@ function concatStringsAndValues(
   for (let i = 0, l = strings.length; i < l; i++) {
     ret += strings[i];
     if (i < l - 1) {
-      ret += values[i];
+      ret = ret.concat(values[i]);
     }
   }
   return ret;
