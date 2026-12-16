@@ -8,9 +8,10 @@ s = outdent`
     foo bar`;
 s = alsoOutdent`
     baz biff`;
-const newOutdent1 = outdent(
-  { trimLeadingNewline: false, trimTrailingNewline: true },
-);
+const newOutdent1 = outdent({
+  trimLeadingNewline: false,
+  trimTrailingNewline: true,
+});
 const newOutdent2 = newOutdent1({ trimLeadingNewline: false });
 s = newOutdent2`
     hello ${123} world`;

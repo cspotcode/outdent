@@ -9,9 +9,10 @@ $.setPrintCommand(true);
 
 async function run(script: string) {
   console.log(
-    `${
-      Path.relative(process.cwd(), import.meta.filename)
-    }: Running "${script}"`,
+    `${Path.relative(
+      process.cwd(),
+      import.meta.filename,
+    )}: Running "${script}"`,
   );
   if (!allScripts.some((v) => v === script)) {
     throw new Error(`Unexpected lifecycle event: ${script}`);

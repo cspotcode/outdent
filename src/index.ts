@@ -12,9 +12,11 @@ type MyWeakMap<K extends object, V> = Pick<
   WeakMap<K, V>,
   "delete" | "get" | "set" | "has"
 >;
-type MyWeakSetMap<K extends object, V> =
-  & Pick<WeakMap<K, V>, "delete" | "get" | "set" | "has">
-  & Pick<WeakSet<K>, "add">;
+type MyWeakSetMap<K extends object, V> = Pick<
+  WeakMap<K, V>,
+  "delete" | "get" | "set" | "has"
+> &
+  Pick<WeakSet<K>, "add">;
 
 /**
  * Creates and returns a no-op implementation of a WeakMap / WeakSet that never stores anything.

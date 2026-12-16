@@ -133,16 +133,15 @@ removed
             Hello world!
         `).to.equal(`${toString}foo\nHello world!`);
 
-    expect(outdent(
-      makeStrings(
-        "\n" +
-          "    ",
-        /* interpolated */ "   \n" +
-          "    Hello world!\n" +
-          "    ",
+    expect(
+      outdent(
+        makeStrings(
+          "\n" + "    ",
+          /* interpolated */ "   \n" + "    Hello world!\n" + "    ",
+        ),
+        outdent,
       ),
-      outdent,
-    )).to.equal(`${toString}   \nHello world!`);
+    ).to.equal(`${toString}   \nHello world!`);
 
     expect(outdent`
             foo
@@ -191,9 +190,9 @@ removed
   });
 
   it("Merges options objects", () => {
-    const customOutdent = outdent({ trimLeadingNewline: false })(
-      { trimTrailingNewline: false },
-    );
+    const customOutdent = outdent({ trimLeadingNewline: false })({
+      trimTrailingNewline: false,
+    });
     expect(customOutdent`
         
         `).to.equal("\n\n");
