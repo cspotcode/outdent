@@ -29,14 +29,24 @@ const runners = {
     await $`tsc --build ./tsconfig-build.json`;
     await $`rm -f lib-module/index.d.ts lib-module/index.d.ts.map`;
   },
+  /** The full gate (CI, prepack, np): unit + e2e + lint. Requires deno. */
   async test() {
     await run("build");
-    await $`vitest run`;
-    await $`tsc --project test/ts`;
+    await unitTests();
+    await e2eTests();
     await run("lint");
   },
+  /** For contributors without deno: everything except the runtime smoke tests. */
+  async "test:unit"() {
+    await run("build");
+    await unitTests();
+  },
+  /** Runtime smoke tests against the built package. */
+  async "test:e2e"() {
+    await run("build");
+    await e2eTests();
+  },
   // Each array element is passed as a separate argument, without shell expansion.
-  // oxfmt also skips anything in .gitignore (e.g. bundler fixture output).
   lintedPaths: ["src", "test", "scripts"],
   async lint() {
     await $`oxfmt --check ${this.lintedPaths}`;
@@ -66,6 +76,23 @@ const runners = {
     fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
   },
 };
+
+async function unitTests() {
+  // vitest: specs, module-format and bundler compat tests
+  await $`vitest run`;
+  // Compile-only test of our published type declarations
+  await $`tsc --project test/ts`;
+}
+
+async function e2eTests() {
+  if (!(await $.commandExists("deno"))) {
+    throw new Error(
+      "deno is required for the e2e tests. Install it with `mise install` (see mise.toml), " +
+        "or run `pnpm run test:unit` to skip the runtime smoke tests.",
+    );
+  }
+  await $`deno run --no-prompt --allow-read test/e2e/deno/smoke.ts`;
+}
 
 const allScripts = Object.keys(runners).filter(
   (k) => typeof runners[k] === "function",

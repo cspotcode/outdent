@@ -10,6 +10,8 @@
     "clean": "node ./scripts/run.ts",
     "build": "node ./scripts/run.ts",
     "test": "node ./scripts/run.ts",
+    "test:unit": "node ./scripts/run.ts",
+    "test:e2e": "node ./scripts/run.ts",
     "lint": "node ./scripts/run.ts",
     "format": "node ./scripts/run.ts",
     "prepack": "node ./scripts/run.ts",
