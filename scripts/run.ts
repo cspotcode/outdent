@@ -29,31 +29,47 @@ const runners = {
     await $`tsc --build ./tsconfig-build.json`;
     await $`rm -f lib-module/index.d.ts lib-module/index.d.ts.map`;
   },
-  /** The full gate (CI, prepack, np): unit + e2e + lint. Requires deno. */
+  /** The full gate (CI on ubuntu, prepack, np): runtime tests + static checks. Requires deno. */
   async test() {
     await run("build");
     await unitTests();
     await e2eTests();
+    await run("typecheck");
     await run("lint");
   },
-  /** For contributors without deno: everything except the runtime smoke tests. */
+  /** For contributors without deno: the full gate minus the runtime smoke tests. */
   async "test:unit"() {
     await run("build");
     await unitTests();
+    await run("typecheck");
+    await run("lint");
   },
   /** Runtime smoke tests against the built package. */
   async "test:e2e"() {
     await run("build");
     await e2eTests();
   },
+  /**
+   * Only the tests that execute code: no typecheck, no lint, since those are platform-independent.
+   * CI runs this on Windows; the full `test` runs on ubuntu.
+   */
+  async "test:runtime"() {
+    await run("build");
+    await unitTests();
+    await e2eTests();
+  },
+  async typecheck() {
+    // Compile-only test of our published type declarations, as a consumer sees them
+    await $`tsc --project test/ts`;
+    // Code that the build never compiles: dev scripts and vitest tests
+    await $`tsc --project scripts`;
+    await $`tsc --project test`;
+  },
   // Each array element is passed as a separate argument, without shell expansion.
   lintedPaths: ["src", "test", "scripts"],
   async lint() {
     await $`oxfmt --check ${this.lintedPaths}`;
     await $`oxlint --deny-warnings ${this.lintedPaths}`;
-    // Typecheck code that is never compiled by the build: dev scripts and vitest tests.
-    await $`tsc --project scripts`;
-    await $`tsc --project test`;
   },
   async format() {
     await $`oxfmt ${this.lintedPaths}`;
@@ -80,8 +96,6 @@ const runners = {
 async function unitTests() {
   // vitest: specs, module-format and bundler compat tests
   await $`vitest run`;
-  // Compile-only test of our published type declarations
-  await $`tsc --project test/ts`;
 }
 
 async function e2eTests() {

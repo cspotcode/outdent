@@ -23,7 +23,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          # Full gate: build, vitest, deno e2e, typecheck, lint
+          - os: ubuntu-latest
+            script: test
+          # Runtime tests only (build, vitest, deno e2e). Typecheck and lint are platform-independent.
+          - os: windows-latest
+            script: test:runtime
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -46,6 +52,5 @@ jobs:
           restore-keys: pnpm-store-${{ runner.os }}-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      # Full gate: build, unit tests, deno e2e smoke test, lint, typecheck
       - name: Test
-        run: pnpm test
+        run: pnpm run ${{ matrix.script }}
