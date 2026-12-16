@@ -1,5 +1,7 @@
 ## Unreleased
 
+* **Breaking:** the published JavaScript now targets ES2015 instead of ES5. Every supported runtime and bundler handles ES2015. Both the CommonJS (`lib/`) and ES module (`lib-module/`) builds are still published.
+* Removed the fallback for environments without `WeakMap`. Every ES2015 engine has `WeakMap`, so the fallback could no longer run.
 * Fix: interpolated values are now converted to strings the same way an untagged template literal does it (`toString()` is preferred over `valueOf()`). Thanks @JohnAdib! (#28)
 * outdent is no longer published to [JSR](https://jsr.io/@cspotcode/outdent) or [deno.land/x](https://deno.land/x/outdent), which is now read-only. Deno users can import it from npm: `import outdent from "npm:outdent";`
 

@@ -1,38 +1,3 @@
-// In the absence of a WeakSet or WeakMap implementation, don't break, but don't cache either.
-function noop(..._args: Array<any>) {}
-function createWeakMap<K extends object, V>(): MyWeakMap<K, V> {
-  if (typeof WeakMap !== "undefined") {
-    return new WeakMap<K, V>();
-  } else {
-    return fakeSetOrMap<K, V>();
-  }
-}
-
-type MyWeakMap<K extends object, V> = Pick<
-  WeakMap<K, V>,
-  "delete" | "get" | "set" | "has"
->;
-type MyWeakSetMap<K extends object, V> = Pick<
-  WeakMap<K, V>,
-  "delete" | "get" | "set" | "has"
-> &
-  Pick<WeakSet<K>, "add">;
-
-/**
- * Creates and returns a no-op implementation of a WeakMap / WeakSet that never stores anything.
- */
-function fakeSetOrMap<K extends object, V = any>(): MyWeakSetMap<K, V> {
-  return {
-    add: noop as WeakSet<K>["add"],
-    delete: noop as WeakMap<K, V>["delete"],
-    get: noop as WeakMap<K, V>["get"],
-    set: noop as WeakMap<K, V>["set"],
-    has(_k: K) {
-      return false;
-    },
-  };
-}
-
 // Safe hasOwnProperty
 const hop = Object.prototype.hasOwnProperty;
 const has = function (obj: object, prop: string): boolean {
@@ -126,7 +91,7 @@ function isTemplateStringsArray(v: any): v is TemplateStringsArray {
  */
 function createInstance(options: Options): Outdent {
   /** Cache of pre-processed template literal arrays */
-  const arrayAutoIndentCache = createWeakMap<
+  const arrayAutoIndentCache = new WeakMap<
     TemplateStringsArray,
     Array<string>
   >();
@@ -134,7 +99,7 @@ function createInstance(options: Options): Outdent {
    * Cache of pre-processed template literal arrays, where first interpolated value is a reference to outdent,
    * before interpolated values are injected.
    */
-  const arrayFirstInterpSetsIndentCache = createWeakMap<
+  const arrayFirstInterpSetsIndentCache = new WeakMap<
     TemplateStringsArray,
     Array<string>
   >();
