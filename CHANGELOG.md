@@ -1,3 +1,7 @@
+## Unreleased
+
+* Fix: interpolated values are now converted to strings the same way an untagged template literal does it (`toString()` is preferred over `valueOf()`). Thanks @JohnAdib! (#28)
+
 ## v0.7.2
 
 * Update README
