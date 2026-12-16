@@ -1,11 +1,13 @@
-#!/usr/bin/env ts-node-script
-import * as fs from "fs-extra";
+#!/usr/bin/env node
+import fs from "fs-extra";
 import { sync as spawnSync } from "execa";
-import * as Path from "path";
+import * as Path from "node:path";
 
 async function run(script: string) {
   console.log(
-    `${Path.relative(process.cwd(), __filename)}: Running "${script}"`,
+    `${
+      Path.relative(process.cwd(), import.meta.filename)
+    }: Running "${script}"`,
   );
   if (!allScripts.some((v) => v === script)) {
     throw new Error(`Unexpected lifecycle event: ${script}`);
@@ -15,8 +17,8 @@ async function run(script: string) {
 
 const runners = {
   async clean() {
-    fs.rmdirSync("lib", { recursive: true });
-    fs.rmdirSync("lib-module", { recursive: true });
+    fs.removeSync("lib");
+    fs.removeSync("lib-module");
     fs.removeSync("tsconfig-lib.tsbuildinfo");
     fs.removeSync("tsconfig-module.tsbuildinfo");
   },
@@ -53,13 +55,15 @@ const runners = {
     const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
     pkg.scripts = {};
     allScripts.forEach((script) => {
-      pkg.scripts[script] = "ts-node-script ./scripts/npm-run.ts";
+      pkg.scripts[script] = "node ./scripts/run.ts";
     });
-    fs.writeFileSync("package.json", JSON.stringify(pkg, null, "  "));
+    fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
   },
 };
 
-const allScripts = Object.keys(runners);
+const allScripts = Object.keys(runners).filter(
+  (k) => typeof runners[k] === "function",
+);
 
 async function main() {
   const script = process.env.npm_lifecycle_event;
