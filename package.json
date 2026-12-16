@@ -38,12 +38,13 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "dax": "0.50.2",
+    "esbuild": "0.28.2",
     "np": "^6.2.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2",
-    "webpack": "^5.95.0"
+    "webpack": "5.113.0"
   },
   "files": [
     "/lib",

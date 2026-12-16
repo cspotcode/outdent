@@ -1,4 +1,6 @@
 # Don't install package versions published less than 3 days ago (supply-chain hygiene).
 minimumReleaseAge: 4320
-# No dependency here needs install scripts.
-onlyBuiltDependencies: []
+# Dependency install scripts: none are needed.
+# esbuild's postinstall only verifies its binary, which comes from the optional @esbuild/<platform> package anyway.
+allowBuilds:
+  esbuild: false
