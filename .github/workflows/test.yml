@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - main
+      # TEMPORARY (branch-only commit, not on main): run CI for this verification branch
+      - ci-check-modernize-tooling
   pull_request:
     branches:
       - main
