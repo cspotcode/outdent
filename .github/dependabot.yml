@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions (and their "# vX.Y.Z" comments) up to date.
+  # npm is deliberately not covered: only dev dependencies, so updates would be noise.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
