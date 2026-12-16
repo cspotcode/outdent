@@ -1,7 +1,5 @@
-type TODO = any;
-
 // In the absence of a WeakSet or WeakMap implementation, don't break, but don't cache either.
-function noop(...args: Array<any>) {}
+function noop(..._args: Array<any>) {}
 function createWeakMap<K extends object, V>(): MyWeakMap<K, V> {
   if (typeof WeakMap !== "undefined") {
     return new WeakMap<K, V>();
@@ -27,7 +25,7 @@ function fakeSetOrMap<K extends object, V = any>(): MyWeakSetMap<K, V> {
     delete: noop as WeakMap<K, V>["delete"],
     get: noop as WeakMap<K, V>["get"],
     set: noop as WeakMap<K, V>["set"],
-    has(k: K) {
+    has(_k: K) {
       return false;
     },
   };
@@ -93,7 +91,7 @@ function _outdentArray(
     }
     // Normalize newlines
     if (normalizeNewlines) {
-      v = v.replace(/\r\n|\n|\r/g, (_) => newline as string);
+      v = v.replace(/\r\n|\n|\r/g, () => newline as string);
     }
     return v;
   });
@@ -262,5 +260,5 @@ if (typeof module !== "undefined") {
     Object.defineProperty(defaultOutdent, "__esModule", { value: true });
     (defaultOutdent as any).default = defaultOutdent;
     (defaultOutdent as any).outdent = defaultOutdent;
-  } catch (e) {}
+  } catch {}
 }

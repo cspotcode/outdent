@@ -1,7 +1,6 @@
 import { expect } from "chai";
 import * as Path from "path";
 import * as webpack from "webpack";
-import outdent from "../..";
 
 describe("Code bundlers", () => {
   describe("Webpack", () => {

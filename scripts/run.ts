@@ -35,13 +35,14 @@ const runners = {
     await run("lint");
   },
   // Each array element is passed as a separate argument, without shell expansion.
-  formattedFiles:
-    `test scripts src --ignore=test/fixture/webpack-project/main.js`.split(" "),
+  // oxfmt also skips anything in .gitignore (e.g. bundler fixture output).
+  lintedPaths: ["src", "test", "scripts"],
   async lint() {
-    await $`deno fmt --check ${this.formattedFiles}`;
+    await $`oxfmt --check ${this.lintedPaths}`;
+    await $`oxlint --deny-warnings ${this.lintedPaths}`;
   },
   async format() {
-    await $`deno fmt ${this.formattedFiles}`;
+    await $`oxfmt ${this.lintedPaths}`;
   },
   async prepack() {
     /*
