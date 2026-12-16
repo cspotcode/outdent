@@ -1,0 +1,15 @@
+{
+  // Typecheck only. vitest transpiles the tests itself.
+  // bundler resolution matches how vitest (vite) resolves imports, including default-importing the CJS build.
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": ["*.test.ts"]
+}

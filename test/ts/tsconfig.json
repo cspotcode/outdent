@@ -1,10 +1,12 @@
 {
+  // Compiled but never executed: tests our type declarations the way a consumer would see them.
   "compilerOptions": {
-    "module": "commonjs",
-    "target": "es6",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "target": "es2015",
     "noImplicitAny": true,
     "strictNullChecks": true,
-    "sourceMap": false,
+    "types": [],
     "noEmit": true
   },
   "files": ["usage.ts"]

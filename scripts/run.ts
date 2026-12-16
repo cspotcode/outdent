@@ -41,6 +41,9 @@ const runners = {
   async lint() {
     await $`oxfmt --check ${this.lintedPaths}`;
     await $`oxlint --deny-warnings ${this.lintedPaths}`;
+    // Typecheck code that is never compiled by the build: dev scripts and vitest tests.
+    await $`tsc --project scripts`;
+    await $`tsc --project test`;
   },
   async format() {
     await $`oxfmt ${this.lintedPaths}`;

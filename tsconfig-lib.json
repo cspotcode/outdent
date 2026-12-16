@@ -6,22 +6,18 @@
     "outDir": "lib",
     "declaration": true,
     "declarationMap": true,
-    "target": "es5",
-    "module": "commonjs",
+    "target": "es2015",
+    // With no "type" in package.json, node16 emits CommonJS.
+    "module": "node16",
     "stripInternal": true,
     "sourceMap": true,
-    "newLine": "LF",
+    "newLine": "lf",
     // Checking options
     "strict": true,
-    "charset": "utf8",
-    "lib": [
-      "es5",
-      "es2015.collection"
-    ],
+    "lib": ["es2015"],
     // Module resolution and types
-    "moduleResolution": "node"
+    "moduleResolution": "node16",
+    "types": []
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

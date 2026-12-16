@@ -4,16 +4,13 @@
     "rootDir": ".",
     "noEmit": true,
     "declaration": false,
-    "target": "es5",
-    "module": "commonjs",
+    "target": "es2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "strict": false,
-    "lib": [
-      "es2015"
-    ]
+    "lib": ["es2022"],
+    "types": ["node"],
+    "skipLibCheck": true
   },
-  "include": [
-    "scripts",
-    "src",
-    "test"
-  ]
+  "include": ["scripts", "src", "test"]
 }

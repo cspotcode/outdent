@@ -1,9 +1,17 @@
 {
+  // Typecheck only. scripts/ runs on Node's native type-stripping.
   "compilerOptions": {
     "noEmit": true,
-    "target": "es5",
-    "module": "commonjs",
-    "lib": ["es2015"],
-    "rootDir": "."
-  }
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "node16",
+    "moduleResolution": "node16",
+    "types": ["node"],
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "strict": false,
+    // Third-party .d.ts files (dax shims) disagree with the latest @types/node; not our code.
+    "skipLibCheck": true
+  },
+  "include": ["."]
 }
