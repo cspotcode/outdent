@@ -90,6 +90,22 @@ removed
     expect(() => outdent`Value: ${Symbol("value")}`).to.throw(TypeError);
   });
 
+  it("Ignores valueOf when converting interpolated objects", () => {
+    const value = { valueOf: () => 42 };
+
+    expect(outdent`Value: ${value}`).to.equal("Value: [object Object]");
+  });
+
+  it("Calls Symbol.toPrimitive with the string hint", () => {
+    const value = {
+      [Symbol.toPrimitive]: (hint: string) => `hint: ${hint}`,
+      toString: () => "toString",
+      valueOf: () => 42,
+    };
+
+    expect(outdent`Value: ${value}`).to.equal("Value: hint: string");
+  });
+
   it("Gets indentation level from first interpolated value being a reference to outdent", () => {
     function doIt(od) {
       expect(od`
