@@ -16,14 +16,12 @@ Outdent will remove those leading spaces, as well as the leading and trailing ne
 Import **outdent** using your module system of choice.
 
 ```typescript
-// Deno w/JSR
-import outdent from 'jsr:@cspotcode/outdent';
-// Deno w/DenoLand
-import outdent from 'https://deno.land/x/outdent/mod.ts';
 // ECMAScript modules
 import outdent from 'outdent';
 // CommonJS
 const outdent = require('outdent');
+// Deno
+import outdent from 'npm:outdent';
 ```
 
 #### Examples
