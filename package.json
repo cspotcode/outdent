@@ -62,5 +62,13 @@
     "/tsconfig-lib.json",
     "/tsconfig-module.json",
     "/tsconfig.json"
-  ]
+  ],
+  "packageManager": "pnpm@12.29.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.9.0",
+      "onFail": "warn"
+    }
+  }
 }

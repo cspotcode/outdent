@@ -1,0 +1,8 @@
+# Devtool versions. mise is optional: install these some other way if you prefer.
+# node and pnpm versions come from package.json (devEngines.runtime and packageManager).
+[settings]
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
+
+[tools]
+# Only used by the Deno e2e smoke test (pnpm run test:e2e), not by any dev tooling.
+deno = "2.9.7"

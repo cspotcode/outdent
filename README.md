@@ -234,3 +234,17 @@ This module includes TypeScript type declarations so you will get code completio
 ### Questions or Bugs?
 
 File an issue on Github: https://github.com/cspotcode/outdent/issues
+
+### Development
+
+You need Node.js, pnpm, and Deno. Deno is only used by the end-to-end runtime smoke test. The exact versions are declared in `package.json` (`devEngines.runtime`, `packageManager`) and in `mise.toml`.
+
+The easiest setup is [mise](https://mise.jdx.dev), which reads those files:
+
+```shell
+mise install
+pnpm install
+pnpm test
+```
+
+Installing the same versions any other way works too. mise is optional.
