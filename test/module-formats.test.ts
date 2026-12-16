@@ -1,13 +1,13 @@
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import cjsDefault, { outdent as cjsNamed } from "../../lib/index.js";
-import esmDefault, { outdent as esmNamed } from "../../lib-module/index.js";
+import cjsDefault, { outdent as cjsNamed } from "../lib/index.js";
+import esmDefault, { outdent as esmNamed } from "../lib-module/index.js";
 
 const require = createRequire(import.meta.url);
 
 describe("Module formats", () => {
   it("CommonJS build: require() returns the outdent function itself", () => {
-    const required = require("../../lib/index.js");
+    const required = require("../lib/index.js");
     expect(typeof required).toBe("function");
     expect(required.default).toBe(required);
     expect(required.outdent).toBe(required);

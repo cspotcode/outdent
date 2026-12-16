@@ -1,5 +1,5 @@
-import { expect } from "chai";
-import outdent from "../..";
+import { describe, expect, it } from "vitest";
+import outdent from "../lib/index.js";
 
 function makeStrings(...strings: Array<string>): TemplateStringsArray {
   (strings as any as { raw: ReadonlyArray<string> }).raw = strings;
@@ -11,7 +11,7 @@ describe("outdent", () => {
     expect(outdent`
             Hello
             World
-        `).to.equal("Hello\nWorld");
+        `).toBe("Hello\nWorld");
   });
 
   it("Preserves indentation of lines that are extra-indented", () => {
@@ -19,7 +19,7 @@ describe("outdent", () => {
             Hello
               World
                 !!!!
-        `).to.equal("Hello\n  World\n    !!!!");
+        `).toBe("Hello\n  World\n    !!!!");
   });
 
   it("Preserves extra leading newlines", () => {
@@ -27,7 +27,7 @@ describe("outdent", () => {
 
             Hello
             World
-        `).to.equal("\nHello\nWorld");
+        `).toBe("\nHello\nWorld");
   });
 
   it("Preserves extra trailing newlines", () => {
@@ -35,14 +35,14 @@ describe("outdent", () => {
             Hello
             World
             
-        `).to.equal("Hello\nWorld\n");
+        `).toBe("Hello\nWorld\n");
   });
 
   it("Removes non-whitespace characters if they're in indentation columns", () => {
     expect(outdent`
                            Hello
    (this text is removed)  World
-        `).to.equal("Hello\nWorld");
+        `).toBe("Hello\nWorld");
   });
 
   it("Accepts blank lines with no characters, not even indentation whitespace", () => {
@@ -50,7 +50,7 @@ describe("outdent", () => {
             Hello
 
             World
-        `).to.equal("Hello\n\nWorld");
+        `).toBe("Hello\n\nWorld");
   });
 
   it("Accepts lines shorter than indentation whitespace", () => {
@@ -58,12 +58,12 @@ describe("outdent", () => {
             Hello
 removed
             World
-        `).to.equal("Hello\n\nWorld");
+        `).toBe("Hello\n\nWorld");
     expect(outdent`
             Hello
      
             World
-        `).to.equal("Hello\n\nWorld");
+        `).toBe("Hello\n\nWorld");
   });
 
   it("Preserves trailing spaces on blank lines", () => {
@@ -71,13 +71,13 @@ removed
             Hello
               
             World
-        `).to.equal("Hello\n  \nWorld");
+        `).toBe("Hello\n  \nWorld");
   });
 
   it("Handles empty strings", () => {
     expect(outdent`
 
-        `).to.equal("");
+        `).toBe("");
   });
 
   it("Converts interpolated objects like a template literal", () => {
@@ -86,8 +86,8 @@ removed
       valueOf: () => 42,
     };
 
-    expect(outdent`Value: ${value}`).to.equal("Value: display value");
-    expect(() => outdent`Value: ${Symbol("value")}`).to.throw(TypeError);
+    expect(outdent`Value: ${value}`).toBe("Value: display value");
+    expect(() => outdent`Value: ${Symbol("value")}`).toThrow(TypeError);
   });
 
   it("Gets indentation level from first interpolated value being a reference to outdent", () => {
@@ -95,22 +95,22 @@ removed
       expect(od`
                 ${od}
                     Some text
-            `).to.equal("    Some text");
+            `).toBe("    Some text");
 
       expect(od`
                 ${od}
             12345678
-            `).to.equal("5678");
+            `).toBe("5678");
 
       expect(od`
             
                 ${od}
             12345678
-            `).to.equal("5678");
+            `).toBe("5678");
     }
 
     const configuredOutdentInstance = outdent({ trimLeadingNewline: true });
-    expect(configuredOutdentInstance).to.not.equal(outdent);
+    expect(configuredOutdentInstance).not.toBe(outdent);
 
     doIt(outdent);
     doIt(configuredOutdentInstance);
@@ -121,17 +121,17 @@ removed
     expect(outdent`non-whitespace
                   ${outdent}
                   Hello world!
-                  `).to.equal(`non-whitespace\n${toString}\nHello world!`);
+                  `).toBe(`non-whitespace\n${toString}\nHello world!`);
 
     expect(outdent`
                foo${outdent}
                   Hello world!
-                  `).to.equal(`foo${toString}\n   Hello world!`);
+                  `).toBe(`foo${toString}\n   Hello world!`);
 
     expect(outdent`
             ${outdent}foo
             Hello world!
-        `).to.equal(`${toString}foo\nHello world!`);
+        `).toBe(`${toString}foo\nHello world!`);
 
     expect(
       outdent(
@@ -141,13 +141,13 @@ removed
         ),
         outdent,
       ),
-    ).to.equal(`${toString}   \nHello world!`);
+    ).toBe(`${toString}   \nHello world!`);
 
     expect(outdent`
             foo
             ${outdent}
             Hello world!
-        `).to.equal(`foo\n${toString}\nHello world!`);
+        `).toBe(`foo\n${toString}\nHello world!`);
   });
 
   it("Does not trim leading newline when asked not to", () => {
@@ -156,7 +156,7 @@ removed
     })`
             Hello
             World
-        `).to.equal("\nHello\nWorld");
+        `).toBe("\nHello\nWorld");
   });
   it("Does not trim trailing newline when asked not to", () => {
     expect(outdent({
@@ -164,7 +164,7 @@ removed
     })`
             Hello
             World
-        `).to.equal("Hello\nWorld\n");
+        `).toBe("Hello\nWorld\n");
   });
   it("Does not trim trailing nor leading newline when asked not to", () => {
     expect(outdent({
@@ -173,20 +173,20 @@ removed
     })`
             Hello
             World
-        `).to.equal("\nHello\nWorld\n");
+        `).toBe("\nHello\nWorld\n");
 
     expect(outdent({
       trimLeadingNewline: false,
       trimTrailingNewline: false,
     })`
-        `).to.equal("\n");
+        `).toBe("\n");
 
     expect(outdent({
       trimLeadingNewline: false,
       trimTrailingNewline: false,
     })`
         
-        `).to.equal("\n\n");
+        `).toBe("\n\n");
   });
 
   it("Merges options objects", () => {
@@ -195,11 +195,11 @@ removed
     });
     expect(customOutdent`
         
-        `).to.equal("\n\n");
+        `).toBe("\n\n");
 
     expect(customOutdent({ trimLeadingNewline: true })`
             Hi
-        `).to.equal("Hi\n");
+        `).toBe("Hi\n");
   });
 
   [
@@ -212,23 +212,23 @@ removed
         "\n    Hello\n    world\n".replace(/\n/g, terminator),
       );
       const expected = "Hello\nworld".replace(/\n/g, terminator);
-      expect(outdent(strings)).to.equal(expected);
+      expect(outdent(strings)).toBe(expected);
     });
   });
 
   it("Preserves content that appears before the first newline, detecting indentation from the second line", () => {
     expect(outdent`Hello
                         world!
-                        `).to.equal("Hello\nworld!");
+                        `).toBe("Hello\nworld!");
   });
 
   it("Accepts strings with no newlines", () => {
-    expect(outdent`Hello world!`).to.equal("Hello world!");
+    expect(outdent`Hello world!`).toBe("Hello world!");
   });
 
   it("Accepts strings with no content after the first newline", () => {
     expect(outdent`Hello world!
-        `).to.equal("Hello world!");
+        `).toBe("Hello world!");
   });
 
   it("outdent.string takes strings as input and formats them", () => {
@@ -237,13 +237,13 @@ removed
                 Hello world!
                   Hello world!
             `),
-    ).to.equal("Hello world!\n  Hello world!");
+    ).toBe("Hello world!\n  Hello world!");
   });
 
   const funkyNewlines = makeStrings("\r Win\r\n Linux\n Mac\r .");
 
   it("Preserves mixed newlines", () => {
-    expect(outdent(funkyNewlines)).to.equal("Win\r\nLinux\nMac\r.");
+    expect(outdent(funkyNewlines)).toBe("Win\r\nLinux\nMac\r.");
   });
 
   [
@@ -253,7 +253,7 @@ removed
     ["alternative strings instead of", " -> ", "Win -> Linux -> Mac -> ."],
   ].forEach(([type, newline, result]) => {
     it(`Normalizes to ${type} newlines`, () => {
-      expect(outdent({ newline })(funkyNewlines)).to.equal(result);
+      expect(outdent({ newline })(funkyNewlines)).toBe(result);
     });
   });
 });

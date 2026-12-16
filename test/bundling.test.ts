@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 import webpack from "webpack";
 
 const require = createRequire(import.meta.url);
-const repoRoot = Path.join(import.meta.dirname, "..", "..");
-const fixtureDir = Path.join(import.meta.dirname, "../fixture/webpack-project");
+const repoRoot = Path.join(import.meta.dirname, "..");
+const fixtureDir = Path.join(import.meta.dirname, "fixture/webpack-project");
 
 function runWebpack(config: webpack.Configuration): Promise<void> {
   return new Promise((resolve, reject) => {
